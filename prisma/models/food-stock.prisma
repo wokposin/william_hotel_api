@@ -1,0 +1,18 @@
+model FoodStock {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  opening       Int     @default(0)
+  stockIn	Int	@default(0)
+  stockOut	Int	@default(0)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  foodId	String
+  foodStock	Food?		@relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loan Request Approved</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .email-container {
+    width: 90%;
+    max-width: 650px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px 35px;
+    text-align: center;
+  }
+
+  .logo {
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    color: #1a202c;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    color: #16a34a;
+    font-size: 22px;
+    margin: 0;
+    margin-bottom: 15px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 700;
+    color: #fff;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin: 15px 0;
+  }
+
+  .approved {
+    background-color: #16a34a;
+  }
+
+  .rejected {
+    background-color: #dc2626;
+  }
+
+  .details {
+    font-size: 16px;
+    color: #333;
+    line-height: 1.6;
+    margin-top: 20px;
+    text-align: left;
+    padding: 0 15px;
+  }
+
+  .details p {
+    margin: 8px 0;
+  }
+
+  .celebrate {
+    font-size: 20px;
+    color: #f59e0b;
+    margin: 20px 0 10px 0;
+    font-weight: 600;
+  }
+
+  .button {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 8px;
+    margin-top: 30px;
+    font-size: 16px;
+    transition: background-color 0.2s;
+  }
+
+  .button:hover {
+    background-color: #1d4ed8;
+  }
+
+  .footer {
+    margin-top: 35px;
+    font-size: 13px;
+    color: #777;
+    text-align: center;
+  }
+
+  @media screen and (max-width: 620px) {
+    .email-container {
+      padding: 25px 20px;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    h2 {
+      font-size: 20px;
+    }
+    .status-badge {
+      font-size: 14px;
+      padding: 8px 16px;
+    }
+    .button {
+      padding: 12px 24px;
+      font-size: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="email-container">
+	  <img src="https://${subdomain}.williamscourthotel.com/${subdomain}.png" alt="Hotel Logo" width="90" class="logo" />
+    
+    <h1>Hurray! 🎉</h1>
+    <h2>${applicationType} Request Approved</h2>
+
+    <span class="status-badge approved">
+      Approved
+    </span>
+
+    <p style="color:#555;font-size:16px;line-height:1.6;margin-top:20px;">
+      Hi <strong>${userName}</strong>,<br><br>
+      Congratulations! Your <strong>${applicationType}</strong> request has been successfully <strong style="color:#16a34a;">Approved</strong>.
+    </p>
+
+    <div class="details">
+      <p><strong>${requestTypeDetail}:</strong> ${amountOrLeaveDates}</p>
+      <!--<p><strong>Repayment Period:</strong> 3 Months</p>-->
+      ${repayment}
+      ${remark}
+      <!--<p><strong>Remarks:</strong> Keep up the good work!</p>-->
+    </div>
+
+    <a href=${reviewLink} class="button">View Request Details</a>
+
+    <div class="footer">&copy; 2025 ${hotelName}. All rights reserved.</div>
+  </div>
+</body>
+</html>
+

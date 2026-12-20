@@ -1,0 +1,33 @@
+
+
+
+
+
+
+
+
+[
+    {
+        "category": "Indoor Table Games",
+        "items": [
+            {"name": "Snooker", "price": 2000},
+            {"name": "Table Tennis", "price": 1000},
+            {"name": "Chess", "price": 1000}
+        ]
+    },
+    {
+        "category": "Console Games",
+        "items": [
+            {"name": "PS5", "price": 2000},
+            {"name": "PS4", "price": 1500},
+            {"name": "PS3", "price": 1000}
+        ]
+    },
+    {
+        "category": "Other Games",
+        "items": [
+            {"name": "Other Games", "price": 500}
+        ]
+    }
+]
+

@@ -1,0 +1,32 @@
+model Booking {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  bookingNo             Int?     @db.Int
+  guestNumber		String?
+  description 		String?
+  refNo			String
+ 
+    terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Bill and Order
+  billId	String
+  bill       	Bill?    @relation(fields: [billId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Customer that pace the order
+  customerId		String
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+
+  // RELATION: Define relationship with child class.
+  bookedRooms		BookedRoom[]
+
+  @@unique([hotelId, bookingNo]) // unique per hotel
+}

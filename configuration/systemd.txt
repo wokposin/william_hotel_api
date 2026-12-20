@@ -1,0 +1,3 @@
+sudo systemctl daemon-reload
+sudo systemctl enable --now wiventory-api-restart.timer
+sudo systemctl status wiventory-api-restart.timer

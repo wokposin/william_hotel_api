@@ -1,0 +1,16 @@
+model LaundryCategory {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  name	      String
+  description String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  laundries             Laundry[]
+
+  @@unique([hotelId, name]) // unique per hotel
+  @@index([hotelId])
+}

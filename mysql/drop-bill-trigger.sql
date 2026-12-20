@@ -1,0 +1,3 @@
+DROP TRIGGER IF EXISTS set_booking_no;
+DROP TRIGGER IF EXISTS set_order_no;
+DROP TRIGGER IF EXISTS set_bill_no;

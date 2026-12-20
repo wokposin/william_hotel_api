@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer to restart Wiventory Node.js backend daily at midnight
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+

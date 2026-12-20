@@ -1,0 +1,13 @@
+model Payroll {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+  
+  items Json // Example: { earnings: [], deductions: [] }
+
+  userId String
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  hotelId String
+  hotel   Hotel?   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+}

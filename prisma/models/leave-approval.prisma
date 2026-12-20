@@ -1,0 +1,16 @@
+model LeaveApproval {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+
+  rank         Int
+  status RequestStatus @default(pending)
+  // Applicant (who requested the leave)
+  approvedById String?
+  approveBy   User?  @relation(fields: [approvedById], references: [id], onDelete: SetNull)
+
+    // RELATION: foreign key stored here
+  leaveId     String
+  leave       Leave?    @relation(fields: [leaveId], references: [id], onDelete: Cascade)
+}

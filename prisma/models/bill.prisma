@@ -1,0 +1,34 @@
+model Bill {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  paymentMethod         PaymentMethod?
+  description 		String?
+  billNo 		Int? 	 @db.Int
+
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Staff that made order or clear bill
+  orderedById		String?
+  clearedById		String?
+  
+  orderedBy	User?	@relation("BillsMadeBy", fields: [orderedById], references: [id], onDelete: SetNull)
+  clearedBy 	User?    @relation("BillsEndedBy", fields: [clearedById], references:[id], onDelete: SetNull)
+
+
+  // RELATION: Customer that pace the order
+  customerId		String
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+
+  // RELATION: Define relationship with child class.
+  orders		Order[]
+  bookings 		Booking[]
+  
+  @@unique([hotelId, billNo])
+}

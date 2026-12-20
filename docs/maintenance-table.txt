@@ -1,0 +1,112 @@
+# MySQL Schema: Maintenance Table
+
+This document contains the full SQL implementation of the `Maintenance` model originally defined in Prisma.
+
+---
+
+## 1. Overview
+
+The `maintenance` table stores maintenance or complaint requests within a hotel system. It includes:
+
+* Unique identifier (UUID)
+* Status (pending, approved, rejected)
+* Title and description
+* Relationship to hotel and user
+* Automatic timestamps
+
+---
+
+## 2. Table Creation SQL
+
+```sql
+CREATE TABLE maintenance (
+  id CHAR(36) PRIMARY KEY,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+  status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+  title VARCHAR(225) NOT NULL,
+  description TEXT,
+
+  hotel_id CHAR(36) NOT NULL,
+  user_id CHAR(36),
+
+  FOREIGN KEY (hotel_id) REFERENCES hotel(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES `user`(id) ON DELETE CASCADE
+);
+```
+
+---
+
+## 3. Index Creation
+
+```sql
+CREATE INDEX idx_maintenance_hotel_id ON maintenance(hotel_id);
+```
+
+---
+
+## 4. UUID Handling
+
+MySQL does not automatically generate UUIDs like Prisma. You have two options:
+
+### Option A: Generate UUID in Backend (Recommended)
+
+Example in Node.js:
+
+```javascript
+import { v4 as uuidv4 } from 'uuid';
+
+const id = uuidv4();
+```
+
+### Option B: Generate UUID in MySQL
+
+```sql
+INSERT INTO maintenance (id, title, hotel_id)
+VALUES (UUID(), 'Fix AC', 'hotel-uuid');
+```
+
+---
+
+## 5. Field Mapping (Prisma → MySQL)
+
+| Prisma Field     | MySQL Equivalent                      |
+| ---------------- | ------------------------------------- |
+| String (UUID)    | CHAR(36)                              |
+| DateTime         | DATETIME                              |
+| @default(now())  | DEFAULT CURRENT_TIMESTAMP             |
+| @updatedAt       | ON UPDATE CURRENT_TIMESTAMP           |
+| enum             | ENUM('pending','approved','rejected') |
+| @db.VarChar(225) | VARCHAR(225)                          |
+| @@index          | CREATE INDEX                          |
+
+---
+
+## 6. Notes & Best Practices
+
+* Always validate input length (e.g., title max 225 chars) in your backend.
+* Consider indexing additional fields if queries grow.
+* Use proper naming conventions (snake_case for SQL).
+* Ensure referenced tables (`hotel`, `user`) exist before creating this table.
+
+---
+
+## 7. Example Insert
+
+```sql
+INSERT INTO maintenance (id, title, description, hotel_id, user_id)
+VALUES (
+  UUID(),
+  'Air Conditioner Repair',
+  'The AC in room 204 is not working properly.',
+  'hotel-uuid',
+  'user-uuid'
+);
+```
+
+---
+
+## 8. Conclusion
+
+This SQL schema fully replicates the Prisma `Maintenance` model using MySQL-compatible syntax, including enums, relationships, indexing, and timestamp automation.

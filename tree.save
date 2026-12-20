@@ -1,0 +1,34 @@
+my-electron-app/
+├── package.json
+├── tsconfig.json        # TypeScript configuration
+├── main.ts              # Electron main process (TS)
+├── preload.ts           # Secure bridge (TS)
+├── src/
+│   ├── models/          # Database models (TS)
+│   │   ├── Guest.ts
+│   │   ├── Booking.ts
+│   │   └── Staff.ts
+│   ├── interfaces/      # Type definitions / contracts
+│   │   ├── IGuest.ts
+│   │   ├── IBooking.ts
+│   │   └── IStaff.ts
+│   ├── db/              # Database connection / setup
+│   │   └── sqlite.ts
+│   └── utils/           # Helper functions
+│       └── helpers.ts
+├── frontend/            # Instead of renderer (more descriptive)
+│   ├── pages/
+│   │   ├── login.html
+│   │   └── dashboard.html
+│   ├── scripts/
+│   │   ├── login.ts
+│   │   └── dashboard.ts
+│   └── styles/
+│       ├── login.css
+│       └── dashboard.css
+├── assets/
+│   └── icon.png
+└── dist/                # Compiled / packaged app
+
+
+Get-Content setup_mysql.sql | & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p

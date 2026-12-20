@@ -1,0 +1,22 @@
+model Expenditure {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  title         String
+  amount		Float
+  description 		String?
+terminal Terminal @default(t1)
+
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  expenditureCategoryId  String
+  expenditureCategory  ExpenditureCategory @relation(fields: [expenditureCategoryId], references: [id], onDelete: Cascade)
+
+  // RELATION: User that record expense
+  userId		String?
+  recordBy		User?	@relation(fields: [userId], references: [id], onDelete: SetNull)
+}

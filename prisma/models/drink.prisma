@@ -1,0 +1,37 @@
+model Drink {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  name        	String
+  //costPrice   	Float
+
+
+
+
+
+  cashPrice   	Float
+  openBar	Float	@default(0)
+  gameHouse     Float   @default(0)
+  vipLounge     Float   @default(0)
+  privateLounge       Float   @default(0)
+  clubHouse		Float   @default(0)
+  
+  terminal	Terminal
+
+  quantity	Int
+  description 	String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  drinkCategoryId	String
+  drinkCategory 	DrinkCategory @relation(fields: [drinkCategoryId], references: [id], onDelete: Cascade)
+
+
+  drinkStocks	DrinkStock[]
+
+  @@unique([hotelId, name, terminal]) // unique per hotel
+  @@index([hotelId])
+}

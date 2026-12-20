@@ -1,0 +1,67 @@
+[
+    {
+        "category": "Swallow",
+        "foods": [
+            {"name": "Amala", "price": 3000},
+            {"name": "Eba", "price": 3000},
+            {"name": "Poundo", "price": 3000},
+            {"name": "Semo", "price": 3000}
+        ]
+    },
+    {
+        "category": "Rice & Noodles",
+        "foods": [
+            {"name": "Rice", "price": 3000},
+            {"name": "Noodles", "price": 2000},
+            {"name": "Spaghetti", "price": 3000}
+        ]
+    },
+    {
+        "category": "Soups & Pepper Soup",
+        "foods": [
+            {"name": "Catfish Pepper Soup (Head)", "price": 3500},
+            {"name": "Catfish Pepper Soup (Middle/Tail)", "price": 2500},
+            {"name": "Ogufe", "price": 4000}
+        ]
+    },
+    {
+        "category": "Proteins",
+        "foods": [
+            {"name": "Beef", "price": 2500},
+            {"name": "Peppered Beef", "price": 2500},
+            {"name": "Chicken", "price": 3000},
+            {"name": "Peppered Chicken", "price": 3500},
+            {"name": "Fish", "price": 3000}
+        ]
+    },
+    {
+        "category": "Local Dishes & Specials",
+        "foods": [
+            {"name": "Asun", "price": 2500}
+        ]
+    },
+    {
+        "category": "Eggs & Light Proteins",
+        "foods": [
+            {"name": "Egg", "price": 750},
+            {"name": "Sardine & Sauce", "price": 2500}
+        ]
+    },
+    {
+        "category": "Breakfast / Beverages",
+        "foods": [
+            {"name": "Lipton Tea", "price": 500},
+            {"name": "Milk", "price": 800},
+            {"name": "Milo", "price": 800},
+            {"name": "Nescafe", "price": 800}
+        ]
+    },
+    {
+        "category": "Sides & Accompaniments",
+        "foods": [
+            {"name": "Plantain", "price": 1000},
+            {"name": "Yam", "price": 3500}
+        ]
+    }
+]
+

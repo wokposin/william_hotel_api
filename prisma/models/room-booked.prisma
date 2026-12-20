@@ -1,0 +1,43 @@
+model BookedRoom {
+  id         	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  guestName     String	@default("Not Provided")
+  paymentMethod PaymentMethod
+  amount        Float
+  
+  bookingType   BookingType
+  discount      Float?   @default(0)
+  checkInDate	DateTime @default(now())
+  checkOutDate	DateTime	
+  isUse         Boolean  @default(true)
+  isPaid        Boolean  @default(false)
+  isPaidByGuest   		Boolean  @default(false)
+  duration	Int
+  guestNumber   String?
+  terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     	String
+  hotel       	Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Staff that made order or clear bill
+  checkedInById         String?
+  checkedOutById        String?
+  clearedById           String?
+
+  checkedInBy  User?    @relation("BooksMadeBy", fields: [checkedInById], references: [id], onDelete: SetNull)
+  checkoutBy   User?    @relation("checkoutsMadeBy", fields: [checkedOutById], references:[id], onDelete: SetNull)
+  clearedBy  User?    @relation("billClearedBy", fields: [clearedById], references:[id], onDelete: SetNull)
+  // RELATION Definition.
+  roomId        String?
+  room          Room?    @relation(fields: [roomId], references:[id], onDelete: SetNull)
+
+  bookingId        String
+  booking          Booking    @relation(fields: [bookingId], references:[id], onDelete: Cascade)
+  orders	   Order[]
+
+  @@index([hotelId])
+}

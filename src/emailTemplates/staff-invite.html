@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Invitation</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f6f9fc;
+      margin: 0;
+      padding: 0;
+    }
+    .email-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      padding: 30px;
+    }
+    .button {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .raw-link {
+      word-break: break-all;
+      color: #2563eb;
+    }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #777;
+      margin-top: 30px;
+    }
+    @media screen and (max-width: 620px) {
+      .email-container {
+        margin: 10px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <div style="text-align: center;">
+<img 
+    src="https://${subdomain}.williamscourthotel.com/${subdomain}.png"
+    alt="Hotel Logo" 
+    width="80"
+    style="display:block; margin: 0 auto 10px auto;"
+/>
+      <p style="color: #555; font-size: 15px; line-height: 1.6;">
+        Hi ${userName},
+        <br/><br/>
+        You have been invited to join <strong>${hotelName}</strong>’s management portal.
+        <br/><br/>
+        Click the button below to create your staff account and start managing your tasks:
+      </p>
+      <a href="${inviteLink}" class="button">Create Account</a>
+      <p style="color: #555; font-size: 14px; margin-top: 20px;">
+        If the button doesn’t work, copy and paste this link into your browser:
+        <br/><span class="raw-link">${inviteLink}</span>
+      </p>
+      <p style="color: #999; font-size: 13px; margin-top: 20px;">
+        This invitation link will expire in <strong>5 hours</strong>.
+        <br/>If you weren’t expecting this, please ignore this email.
+      </p>
+      <div class="footer">
+        <p style="margin:0; font-size:13px; color:#777;">
+          &copy; ${year} Williams Court Hotel. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

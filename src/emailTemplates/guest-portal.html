@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to Williams Court Hotel</title>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f5f5f7;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-top: 4px solid #4f46e5;
+    }
+    .header {
+      background: #4f46e5;
+      color: #ffffff;
+      padding: 30px;
+      text-align: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .body {
+      padding: 30px;
+    }
+    .body h2 {
+      font-size: 22px;
+      color: #111827;
+      margin-top: 0;
+    }
+    .body p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #4b5563;
+    }
+    .button {
+      display: inline-block;
+      margin: 20px 0;
+      background-color: #4f46e5;
+      color: #ffffff !important;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .info-box {
+      background-color: #f3f4f6;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+    .features-list {
+      margin: 20px 0;
+      padding-left: 20px;
+      color: #4b5563;
+    }
+    .features-list li {
+      margin-bottom: 8px;
+    }
+    .footer {
+      font-size: 12px;
+      color: #9ca3af;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Welcome to ${hotelName}!</h1>
+    </div>
+
+    <!-- Body -->
+    <div class="body">
+      <h2>Hello ${guestName},</h2>
+      <p>We’re delighted to welcome you to <strong>Williams Court Hotel & Suite</strong>. Your comfort and convenience are our top priority. You can now access our Guest Portal to check services rendered, their pricing, and manage your stay directly from your room.</p>
+
+      <!-- Guest Portal Link -->
+      <p>
+        <a class="button" href="${guestLink}" target="_blank">Access Your Guest Portal</a>
+      </p>
+
+      <!-- Guest Features -->
+      <p>Through the Guest Portal, you can:</p>
+      <ul class="features-list">
+        <li>Check available food, drinks, games, and laundry services along with their pricing</li>
+        <li>View your room bill and transaction history</li>
+        <li>Track when your stay ends and extend it yourself or contact the receptionist</li>
+        <li>And much more for a seamless experience!</li>
+      </ul>
+
+      <!-- Access Code Box -->
+      <div class="info-box">
+        <p><strong>Your Room Number:</strong> ${roomNumber}</p>
+        <p><strong>Access Code:</strong> ${passKey}</p>
+        <p>If you scan the QR code in your room, you can use this Access Code to log in directly.</p>
+      </div>
+
+      <p>We hope you have a pleasant stay! Our reception team is always available to assist you.</p>
+
+      <p>Warm regards,<br/>
+      <strong>${hotelName}</strong></p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      © 2026 ${hotelName}. All rights reserved.
+    </div>
+
+  </div>
+</body>
+</html>

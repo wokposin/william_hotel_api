@@ -1,0 +1,26 @@
+model Loan {
+  id           String        @id @default(uuid())
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  amount       Float
+  reason       String?
+  month        Int
+  startMonth   String?
+  endMonth     String?
+  monthlyDeduction   Float?
+  remark       String?
+
+  // RELATIONS
+  hotelId String
+  hotel   Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // Applicant (who requested the loan)
+  userId String
+  user   User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  loanApprovals  LoanApproval[]
+
+  @@index([hotelId])
+}
+

@@ -1,0 +1,81 @@
+model User {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  //title       	Title?
+  gender        Gender
+  firstName   	String
+  middleName  	String?
+  lastName    	String
+  dob           DateTime?
+  userName    	String?
+  email       	String     @unique
+  address	String?    @db.VarChar(225)
+  state		String?    @db.VarChar(225)
+  nationality	String?    @db.VarChar(225)
+  phone 	String     @unique
+  password    	String
+  performance 	Int?
+  role        	Role
+  leaveQuota   Int      @default(14)
+  //permissions   Json   @default("[\"dashboard\", \"services\", \"orders\", \"guests\", \"rooms\", \"logout\"]")
+  salary        Float?
+  staffId       String?   @db.VarChar(225)
+  portfolio   	String?   @db.VarChar(225)
+  isActive    	Boolean  @default(false)
+  isDelete	Boolean  @default(false)
+  isActivate	Boolean  @default(true)
+  forceReset    Boolean  @default(true)
+  startDate      DateTime?
+  bank           String? @db.VarChar(225)
+  accountNo      String? @db.VarChar(225)
+
+  nokName	String?  @db.VarChar(225)
+  nokPhone      String?  @db.VarChar(225)
+  nokAddress	String?  @db.VarChar(225)
+  nokEmail	String?  @db.VarChar(225)
+  nokRelation	 String? @db.VarChar(225)
+
+  passkeyChallenge  String? @db.VarChar(225)
+  
+  payroll Json?  // Example: { earnings: [], deductions: [] }
+  
+  // RELATION: foreign key stored here
+  hotelId     	String
+  hotel       	Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  permissions Permission[]
+  rosters     Roster[]
+  payRolls    Payroll[]
+  expenditures  Expenditure[]
+
+  userSettings UserSetting[]
+
+  // RELATION: Staff and Order
+  ordersMade    	Order[] @relation("OrdersMadeBy")
+  billsCleared  	Order[] @relation("BillsClearedBy")
+
+  // RELATION: Staff and Booking
+  bookings            BookedRoom[] @relation("BooksMadeBy")
+  checkouts           BookedRoom[] @relation("checkoutsMadeBy")
+  clearedBy	      BookedRoom[] @relation("billClearedBy")
+
+  // RELATION: Staff and Bill
+  billsInitiated	Bill[]	@relation("BillsMadeBy")
+  billsEnded		Bill[]	@relation("BillsEndedBy")
+
+  // Loan Relations
+  loansRequested Loan[]
+  loanApproval  LoanApproval[]
+
+  // Leave Relations
+  leavesRequested Leave[]
+  LeaveApproval  LeaveApproval[]
+  maintenances    Maintenance[]
+  passkeys        Passkey[]
+
+  @@unique([hotelId, userName])
+  @@unique([hotelId, staffId])
+  @@index([hotelId])
+}

@@ -1,0 +1,46 @@
+model Order {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  paymentMethod        	PaymentMethod
+  amount		Float
+  isPaid   		Boolean  @default(false)
+  isPaidByGuest   		Boolean  @default(false)
+  discount 		Float?	 @default(0)
+  orderNo               Int?	 @db.Int
+  refNo                 String
+  description 		String?
+
+  terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Bill and Order
+  billId	String
+  bill       	Bill?    @relation(fields: [billId], references: [id], onDelete: Cascade)
+
+  bookedRoomId    String?
+  bookedRoom	  BookedRoom?	@relation(fields: [bookedRoomId], references: [id], onDelete: SetNull)
+
+  // RELATION: Staff that made order or clear bill
+  orderedById		String?
+  clearedById		String?
+  
+  orderedBy	User?	@relation("OrdersMadeBy", fields: [orderedById], references: [id], onDelete: SetNull)
+  clearedBy 	User?    @relation("BillsClearedBy", fields: [clearedById], references:[id], onDelete: SetNull)
+
+
+  // RELATION: Customer that pace the order
+  customerId		String?
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+
+  // RELATION: Define relationship with child class.
+  orderItems		OrderItem[]
+
+  @@unique([hotelId, orderNo]) // unique per hotel
+}

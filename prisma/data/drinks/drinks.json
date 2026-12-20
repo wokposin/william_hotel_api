@@ -1,0 +1,112 @@
+[
+  {
+    "category": "Soft Drinks",
+    "drinks": [
+      { "name": "Active / Chi Exotic", "cashPrice": 2500 },
+      { "name": "Fresh Yoghurt", "cashPrice": 1000 },
+      { "name": "Hollandia", "cashPrice": 3000 },
+      { "name": "Malta Guinness", "cashPrice": 1000 },
+      { "name": "Maltina", "cashPrice": 1000 },
+      { "name": "Plastic 7up", "cashPrice": 700 },
+      { "name": "Plastic Coke", "cashPrice": 800 },
+      { "name": "Plastic Fanta", "cashPrice": 800 },
+      { "name": "Plastic Pepsi", "cashPrice": 700 }
+    ]
+  },
+  {
+    "category": "Water",
+    "drinks": [
+      { "name": "Eva Water (Small)", "cashPrice": 500 }
+    ]
+  },
+  {
+    "category": "Energy Drinks",
+    "drinks": [
+      { "name": "Black Bullet", "cashPrice": 3000 },
+      { "name": "Fearless", "cashPrice": 1000 },
+      { "name": "Power Horse Big", "cashPrice": 3000 },
+      { "name": "Predator", "cashPrice": 1000 },
+      { "name": "Red Bull Big", "cashPrice": 3000 },
+      { "name": "Monster", "cashPrice": 2500 }
+    ]
+  },
+  {
+    "category": "Beer Drinks",
+    "drinks": [
+      { "name": "Budweiser", "cashPrice": 1500 },
+      { "name": "Goldberg", "cashPrice": 1300 },
+      { "name": "Gulder", "cashPrice": 1600 },
+      { "name": "Heineken", "cashPrice": 1500 },
+      { "name": "Trophy", "cashPrice": 1300 },
+      { "name": "Legend Large", "cashPrice": 1500 },
+      { "name": "Guiness Stout Large", "cashPrice": 2500 },
+      { "name": "Guiness Stout Medium", "cashPrice": 2000 }
+    ]
+  },
+  {
+    "category": "Wine Drinks",
+    "drinks": [
+      { "name": "Andre Rosé", "cashPrice": 20000 },
+      { "name": "Cape Town", "cashPrice": 37750 },
+      { "name": "Carlo Rossi", "cashPrice": 15000 },
+      { "name": "Casa Dorada", "cashPrice": 13000 },
+      { "name": "Domino Del Rey", "cashPrice": 12000 },
+      { "name": "Drostdy Hof", "cashPrice": 11000 },
+      { "name": "Eva Wine", "cashPrice": 9000 },
+      { "name": "Four Cousins", "cashPrice": 14000 },
+      { "name": "Grand Hills", "cashPrice": 8000 },
+      { "name": "Toma Wine", "cashPrice": 7000 },
+      { "name": "Pure Heaven", "cashPrice": 8000 },
+      { "name": "ST. Lauren R", "cashPrice": 7500 }
+    ]
+  },
+  {
+    "category": "Cognac Drinks",
+    "drinks": [
+      { "name": "Hennessy VS", "cashPrice": 77000 },
+      { "name": "Sierra Tequila", "cashPrice": 20000 },
+      { "name": "Olmeca Tequila", "cashPrice": 30150 },
+      { "name": "Baileys", "cashPrice": 33000 },
+      { "name": "Campari (Big)", "cashPrice": 32500 },
+      { "name": "Campari (Small)", "cashPrice": 25000 },
+      { "name": "Night Train", "cashPrice": 15000 },
+      { "name": "Ocean Beach", "cashPrice": 12000 }
+    ]
+  },
+  {
+    "category": "Whiskey Drinks",
+    "drinks": [
+      { "name": "Flirt Vodka", "cashPrice": 12000 },
+      { "name": "Black & Blue", "cashPrice": 9000 },
+      { "name": "Jack Daniel", "cashPrice": 36000 },
+      { "name": "Jack Williams", "cashPrice": 12000 },
+      { "name": "Jameson Black Barrell", "cashPrice": 57000 },
+      { "name": "Jameson Original", "cashPrice": 33500 },
+      { "name": "Johnie Walker Red Label", "cashPrice": 30000 },
+      { "name": "Magic moment", "cashPrice": 12000 },
+      { "name": "Smirnoff Vodka", "cashPrice": 10000 }
+    ]
+  },
+  {
+    "category": "Local Drinks",
+    "drinks": [
+      { "name": "Action Bitter (Big)", "cashPrice": 7000 },
+      { "name": "Action Bitter (Small)", "cashPrice": 3000 },
+      { "name": "Origin Bitter Big", "cashPrice": 7000 },
+      { "name": "Origin Bitter Small(Pet)", "cashPrice": 2000 }
+    ]
+  },
+  {
+    "category": "Cocktails",
+    "drinks": []
+  },
+  {
+    "category": "Mocktails & Smoothies",
+    "drinks": []
+  },
+  {
+    "category": "Cocktail Ingredients",
+    "drinks": []
+  }
+]
+

@@ -1,0 +1,1032 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider              = "mysql"
+  url                   = env("DATABASE_URL")
+  shadowDatabaseUrl     = env("SHADOW_DATABASE_URL")
+}
+
+
+model Bill {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  paymentMethod         PaymentMethod?
+  description 		String?
+  billNo 		Int? 	 @db.Int
+
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Staff that made order or clear bill
+  orderedById		String?
+  clearedById		String?
+  
+  orderedBy	User?	@relation("BillsMadeBy", fields: [orderedById], references: [id], onDelete: SetNull)
+  clearedBy 	User?    @relation("BillsEndedBy", fields: [clearedById], references:[id], onDelete: SetNull)
+
+
+  // RELATION: Customer that pace the order
+  customerId		String
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+
+  // RELATION: Define relationship with child class.
+  orders		Order[]
+  bookings 		Booking[]
+  
+  @@unique([hotelId, billNo])
+}
+
+
+model Booking {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  bookingNo             Int?     @db.Int
+  guestNumber		String?
+  description 		String?
+  refNo			String
+ 
+    terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Bill and Order
+  billId	String
+  bill       	Bill?    @relation(fields: [billId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Customer that pace the order
+  customerId		String
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+
+  // RELATION: Define relationship with child class.
+  bookedRooms		BookedRoom[]
+
+  @@unique([hotelId, bookingNo]) // unique per hotel
+}
+
+
+model Customer {
+  id          	String      	@id @default(uuid())
+  createdAt   	DateTime    	@default(now())
+  updatedAt   	DateTime 	@updatedAt
+
+  name 		String		@db.VarChar(225)  @default("Not Provided")
+  // isGuest    Boolean
+
+  phone         String?         @db.VarChar(225)
+  address       String?         @db.VarChar(225)
+  gender        Gender?
+  email		String?         @db.VarChar(225)
+  idType	IdType?
+  idNumber	String?		@db.VarChar(225)
+  occupation    String?         @db.VarChar(225)
+  state		String?		@db.VarChar(225)
+  nationality	String?		@db.VarChar(225)
+  vechicleNo	String?		@db.VarChar(225)
+  isDelete	Boolean		@default(false)
+  
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Define what customer ordered.
+  orders		Order[]
+  bills			Bill[]
+  bookings		Booking[]
+  reviews		  GuestReview[]
+
+  // INDEXES
+  @@index([hotelId])            // index hotelId for faster lookups
+}
+
+model DrinkCategory {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  name    	String 
+  description 	String?
+  terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  drinks                Drink[]
+
+  @@unique([hotelId, name, terminal]) // unique per hotel
+}
+
+
+model DrinkStock {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  opening       Int	@default(0)
+  stockIn	Int	@default(0)
+  stockOut	Int	@default(0)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  drinkId	String
+  drinkStock	Drink?		@relation(fields: [drinkId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+}
+
+
+model Drink {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  name        	String
+  //costPrice   	Float
+
+
+
+
+
+  cashPrice   	Float
+  openBar	Float	@default(0)
+  gameHouse     Float   @default(0)
+  vipLounge     Float   @default(0)
+  privateLounge       Float   @default(0)
+  clubHouse		Float   @default(0)
+  
+  terminal	Terminal
+
+  quantity	Int
+  description 	String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  drinkCategoryId	String
+  drinkCategory 	DrinkCategory @relation(fields: [drinkCategoryId], references: [id], onDelete: Cascade)
+
+
+  drinkStocks	DrinkStock[]
+
+  @@unique([hotelId, name, terminal]) // unique per hotel
+  @@index([hotelId])
+}
+
+
+enum PaymentMethod {
+  pos
+  transfer
+  cash
+  online
+}
+
+enum Gender {
+  male
+  female
+}
+
+enum BookingType {
+  shortTime
+  fullTime
+  reservation
+  lateCheckOut
+  earlyCheckIn
+}
+
+enum IdType {
+  nin
+  passport
+  driversLicence
+  votersCard
+}
+
+enum Role {
+  superAdmin
+  admin
+  staff
+}
+
+enum Title {
+  Mr
+  Mrs
+  Miss
+  Dr
+  Prof
+}
+
+enum PermissionType {
+  view
+  action
+}
+
+
+enum ItemType {
+  foods
+  drinks
+  games
+  laundries
+}
+
+enum ShiftType {
+  off
+  day
+  night
+  leave
+}
+
+enum Day {
+  monday
+  tuesday
+  wednesday
+  thursday
+  friday
+  saturday
+  sunday
+}
+
+enum SettingCategory {
+  information
+  preference
+  subscription
+  notification
+  print
+}
+
+enum RequestStatus {
+  pending
+  approved
+  rejected
+}
+
+
+enum Terminal {
+  t1
+  t2
+}
+
+
+model ExpenditureCategory {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  title         String
+  description String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  expenditures          Expenditure[] 
+
+  @@unique([hotelId, title]) // unique per hotel
+}
+
+
+model Expenditure {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  title         String
+  amount		Float
+  description 		String?
+terminal Terminal @default(t1)
+
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  expenditureCategoryId  String
+  expenditureCategory  ExpenditureCategory @relation(fields: [expenditureCategoryId], references: [id], onDelete: Cascade)
+
+  // RELATION: User that record expense
+  userId		String?
+  recordBy		User?	@relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+
+model FoodCategory {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  name	      String
+  description String?
+  terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  foods       Food[]
+
+  @@unique([hotelId, name, terminal]) // unique per hotel
+}
+
+model FoodStock {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  opening       Int     @default(0)
+  stockIn	Int	@default(0)
+  stockOut	Int	@default(0)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  foodId	String
+  foodStock	Food?		@relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+}
+
+
+model Food {
+  id          		String   	@id @default(uuid())
+  createdAt   		DateTime 	@default(now())
+  updatedAt   		DateTime 	@updatedAt
+
+  name        		String
+  cashPrice   		Float
+
+  openBar       Float   @default(0)
+  gameHouse     Float   @default(0)
+  vipLounge     Float   @default(0)
+  privateLounge       Float   @default(0)
+  clubHouse             Float   @default(0)
+  terminal      Terminal
+
+
+  //costPrice		Float
+  quantity		Int
+  description 		String?
+
+  // RELATION: foreign key stored here
+  hotelId     		String
+  hotel       		Hotel    	@relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  foodCategoryId	String
+  foodCategory		FoodCategory	@relation(fields: [foodCategoryId], references: [id], onDelete: Cascade)
+
+
+  foodStocks    FoodStock[]
+
+  @@unique([hotelId, name, terminal]) // unique per hotel
+}
+
+
+model GameCategory {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  name	      String
+  description String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  games                 Game[] 
+
+  @@unique([hotelId, name]) // unique per hotel
+}
+
+
+model Game {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  name        	String
+  cashPrice   	Float
+  creditPrice 	Float	@default(0)
+  description 	String?
+  isAvailable   Boolean @default(true)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  gameCategoryId	String
+  gameCategory	GameCategory	@relation(fields: [gameCategoryId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, name]) // unique per hotel
+  @@index([hotelId])
+}
+
+
+model HotelSetting {
+  id            String          @id @default(uuid())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  category      SettingCategory
+  value		String  @db.VarChar(600)
+  hotel   	Hotel?   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  hotelId   String
+
+  @@unique([category, hotelId])
+}
+
+
+model Hotel {
+  id          		String   @id @default(uuid())
+  createdAt   		DateTime @default(now())
+  updatedAt   		DateTime @updatedAt
+
+  logo        		Bytes?
+  imagePath   		String?  @db.VarChar(225)
+  name        		String   @db.VarChar(225)
+  address    		String   @db.VarChar(225)
+  phone     		String   @db.VarChar(225)
+  altPhone  		String?  @db.VarChar(225)
+  email       		String   @unique @db.VarChar(225)
+  website     		String?  @db.VarChar(225)
+  subdomain   		String   @unique @db.VarChar(225)
+  isActive    		Boolean
+  isFreeTrial 		Boolean   @default(false)
+  startDate   		DateTime @default(now())
+  amount      		Float    @default(20000)
+  endDate     		DateTime
+
+  // RELATION
+  users       		User[]
+  vendors         Vendor[]
+  
+  hotelSettings HotelSetting[]
+  
+  drinksCategory 	DrinkCategory[]
+  foodsCategory 	FoodCategory[]
+  gamesCategory 	GameCategory[]
+  laundriesCategory 	LaundryCategory[]
+  expenditures  Expenditure[]
+  expenditureCategories   ExpenditureCategory[]
+
+  drinks		Drink[]
+  foods			Food[]
+  games			Game[]
+  laundries		Laundry[]
+  reviews		  GuestReview[]
+
+  foodStocks    	FoodStock[]
+  drinkStocks    	DrinkStock[]
+
+  bills                 Bill[]
+  customers             Customer[]
+  orderItems		OrderItem[]
+  orders		Order[]
+  bookings		Booking[]
+  bookedRooms		BookedRoom[]
+  rooms			Room[]
+  sales			Sale[]
+
+  passkeys  Passkey[]
+
+  loans       Loan[]
+  leaves      Leave[]
+
+  payRolls    Payroll[]
+  maintenances Maintenance[]
+}
+
+
+model LaundryCategory {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  name	      String
+  description String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  laundries             Laundry[]
+
+  @@unique([hotelId, name]) // unique per hotel
+  @@index([hotelId])
+}
+
+
+model Laundry {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  name        	String
+  cashPrice   	Float
+  creditPrice 	Float	@default(0)
+  description 	String?
+  isAvailable   Boolean @default(true)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  laundryCategoryId	String
+  laundryCategory      LaundryCategory	@relation(fields: [laundryCategoryId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, name]) // unique per hotel
+}
+
+
+model LeaveApproval {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+
+  rank         Int
+  status RequestStatus @default(pending)
+  // Applicant (who requested the leave)
+  approvedById String?
+  approveBy   User?  @relation(fields: [approvedById], references: [id], onDelete: SetNull)
+
+    // RELATION: foreign key stored here
+  leaveId     String
+  leave       Leave?    @relation(fields: [leaveId], references: [id], onDelete: Cascade)
+}
+
+model Leave {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  start	        DateTime
+  end		DateTime
+  reason 	String?
+  year    String  @default("2026")
+  remark	String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // Applicant (who requested the leave)
+  userId String
+  user   User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  leaveApprovals  LeaveApproval[]
+
+  @@index([hotelId])
+}
+
+
+model LoanApproval {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+   rank         Int
+   status RequestStatus @default(pending)
+  // Applicant (who requested the leave)
+  approvedById String?
+  approveBy   User?  @relation(fields: [approvedById], references: [id], onDelete: SetNull)
+
+    // RELATION: foreign key stored here
+  loanId     String
+  loan       Loan?    @relation(fields: [loanId], references: [id], onDelete: Cascade)
+}
+
+
+model Loan {
+  id           String        @id @default(uuid())
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  amount       Float
+  reason       String?
+  month        Int
+  startMonth   String?
+  endMonth     String?
+  monthlyDeduction   Float?
+  remark       String?
+
+  // RELATIONS
+  hotelId String
+  hotel   Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // Applicant (who requested the loan)
+  userId String
+  user   User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  loanApprovals  LoanApproval[]
+
+  @@index([hotelId])
+}
+
+
+
+model Maintenance {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  isResolved  Boolean  @default(false)
+  title       String   @db.VarChar(225)
+  description String?
+
+  // RELATION: Hotel
+  hotelId String
+  hotel   Hotel  @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // RELATION: User (optional)
+  userId String?
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([hotelId])
+}
+
+model OrderItem {
+  id          		String   	@id @default(uuid())
+  createdAt   		DateTime 	@default(now())
+  updatedAt   		DateTime 	@updatedAt
+
+  amount                Float
+  quantity		Int
+  itemType		ItemType
+  itemId		String
+  itemName		String
+
+  terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     		String
+  hotel       		Hotel?    	@relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  orderId	String
+  order		Order	@relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+}
+
+
+model Order {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  paymentMethod        	PaymentMethod
+  amount		Float
+  isPaid   		Boolean  @default(false)
+  isPaidByGuest   		Boolean  @default(false)
+  discount 		Float?	 @default(0)
+  orderNo               Int?	 @db.Int
+  refNo                 String
+  description 		String?
+
+  terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Bill and Order
+  billId	String
+  bill       	Bill?    @relation(fields: [billId], references: [id], onDelete: Cascade)
+
+  bookedRoomId    String?
+  bookedRoom	  BookedRoom?	@relation(fields: [bookedRoomId], references: [id], onDelete: SetNull)
+
+  // RELATION: Staff that made order or clear bill
+  orderedById		String?
+  clearedById		String?
+  
+  orderedBy	User?	@relation("OrdersMadeBy", fields: [orderedById], references: [id], onDelete: SetNull)
+  clearedBy 	User?    @relation("BillsClearedBy", fields: [clearedById], references:[id], onDelete: SetNull)
+
+
+  // RELATION: Customer that pace the order
+  customerId		String?
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+
+  // RELATION: Define relationship with child class.
+  orderItems		OrderItem[]
+
+  @@unique([hotelId, orderNo]) // unique per hotel
+}
+
+
+model Passkey {
+  id           String @id @default(uuid())
+
+  credentialId String @unique @db.VarChar(512)
+  publicKey    Bytes
+
+  counter      Int @default(0)
+  transports   Json?
+
+  deviceName   String?
+  deviceType   String?
+  backedUp     Boolean?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  lastUsedAt   DateTime?
+
+  userId       String
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  hotelId      String
+  hotel        Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([hotelId])
+}
+
+model Payroll {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+  
+  items Json // Example: { earnings: [], deductions: [] }
+
+  userId String
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  hotelId String
+  hotel   Hotel?   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+}
+
+
+model Permission {
+  id     String @id @default(uuid())
+  name   String  // e.g., 'view_room', 'edit_staff'
+  value  Boolean	@default(true)
+  type   PermissionType
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  @@unique([userId, name])
+}
+
+
+
+model GuestReview {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  review            String
+  rating            Int
+  isResolved        Boolean @default(false)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // RELATION: Customer that pace the order
+  customerId		String
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  roomId        String?
+  room          Room?    @relation(fields: [roomId], references:[id], onDelete: SetNull)
+  @@index([hotelId])
+}
+
+
+model BookedRoom {
+  id         	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  guestName     String	@default("Not Provided")
+  paymentMethod PaymentMethod
+  amount        Float
+  
+  bookingType   BookingType
+  discount      Float?   @default(0)
+  checkInDate	DateTime @default(now())
+  checkOutDate	DateTime	
+  isUse         Boolean  @default(true)
+  isPaid        Boolean  @default(false)
+  isPaidByGuest   		Boolean  @default(false)
+  duration	Int
+  guestNumber   String?
+  terminal      Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     	String
+  hotel       	Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Staff that made order or clear bill
+  checkedInById         String?
+  checkedOutById        String?
+  clearedById           String?
+
+  checkedInBy  User?    @relation("BooksMadeBy", fields: [checkedInById], references: [id], onDelete: SetNull)
+  checkoutBy   User?    @relation("checkoutsMadeBy", fields: [checkedOutById], references:[id], onDelete: SetNull)
+  clearedBy  User?    @relation("billClearedBy", fields: [clearedById], references:[id], onDelete: SetNull)
+  // RELATION Definition.
+  roomId        String?
+  room          Room?    @relation(fields: [roomId], references:[id], onDelete: SetNull)
+
+  bookingId        String
+  booking          Booking    @relation(fields: [bookingId], references:[id], onDelete: Cascade)
+  orders	   Order[]
+
+  @@index([hotelId])
+}
+
+
+model Room {
+  id          		String   	@id @default(uuid())
+  createdAt   		DateTime 	@default(now())
+  updatedAt   		DateTime 	@updatedAt
+
+  name        		String
+  cashPrice   		Float
+  creditPrice 		Float	@default(0)
+  number		String
+  passKey   String?
+  isOccupied		Boolean  @default(false)
+  headline      String?
+  description 		String?
+  terminal		Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     		String
+  hotel       		Hotel    	@relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // RELATION: Define relationship with child class.
+  bookedRooms		BookedRoom[]
+  reviews		  GuestReview[]
+
+  @@unique([hotelId, number]) // unique per hotel
+  @@index([hotelId])
+}
+
+
+model Roster {
+  id            String          @id @default(uuid())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+
+
+
+
+
+  shift		ShiftType
+  day		Day
+  branch	String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  @@unique([userId, day])
+}
+
+
+model Sale {
+  id          		String   	@id @default(uuid())
+  createdAt   		DateTime 	@default(now())
+  updatedAt   		DateTime 	@updatedAt
+  
+  isApproved		Boolean
+  // RELATION: foreign key stored here
+  hotelId     		String
+  hotel       		Hotel    	@relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId])
+}
+
+
+model UserSetting {
+  id            String          @id @default(uuid())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  name	        String
+  value		String		@db.VarChar(600)
+  user   	User	   	@relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId   	String
+
+  @@unique([name, userId])
+}
+
+
+model User {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  //title       	Title?
+  gender        Gender
+  firstName   	String
+  middleName  	String?
+  lastName    	String
+  dob           DateTime?
+  userName    	String?
+  email       	String     @unique
+  address	String?    @db.VarChar(225)
+  state		String?    @db.VarChar(225)
+  nationality	String?    @db.VarChar(225)
+  phone 	String     @unique
+  password    	String
+  performance 	Int?
+  role        	Role
+  leaveQuota   Int      @default(14)
+  //permissions   Json   @default("[\"dashboard\", \"services\", \"orders\", \"guests\", \"rooms\", \"logout\"]")
+  salary        Float?
+  staffId       String?   @db.VarChar(225)
+  portfolio   	String?   @db.VarChar(225)
+  isActive    	Boolean  @default(false)
+  isDelete	Boolean  @default(false)
+  isActivate	Boolean  @default(true)
+  forceReset    Boolean  @default(true)
+  startDate      DateTime?
+  bank           String? @db.VarChar(225)
+  accountNo      String? @db.VarChar(225)
+
+  nokName	String?  @db.VarChar(225)
+  nokPhone      String?  @db.VarChar(225)
+  nokAddress	String?  @db.VarChar(225)
+  nokEmail	String?  @db.VarChar(225)
+  nokRelation	 String? @db.VarChar(225)
+
+  passkeyChallenge  String? @db.VarChar(225)
+  
+  payroll Json?  // Example: { earnings: [], deductions: [] }
+  
+  // RELATION: foreign key stored here
+  hotelId     	String
+  hotel       	Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  permissions Permission[]
+  rosters     Roster[]
+  payRolls    Payroll[]
+  expenditures  Expenditure[]
+
+  userSettings UserSetting[]
+
+  // RELATION: Staff and Order
+  ordersMade    	Order[] @relation("OrdersMadeBy")
+  billsCleared  	Order[] @relation("BillsClearedBy")
+
+  // RELATION: Staff and Booking
+  bookings            BookedRoom[] @relation("BooksMadeBy")
+  checkouts           BookedRoom[] @relation("checkoutsMadeBy")
+  clearedBy	      BookedRoom[] @relation("billClearedBy")
+
+  // RELATION: Staff and Bill
+  billsInitiated	Bill[]	@relation("BillsMadeBy")
+  billsEnded		Bill[]	@relation("BillsEndedBy")
+
+  // Loan Relations
+  loansRequested Loan[]
+  loanApproval  LoanApproval[]
+
+  // Leave Relations
+  leavesRequested Leave[]
+  LeaveApproval  LeaveApproval[]
+  maintenances    Maintenance[]
+  passkeys        Passkey[]
+
+  @@unique([hotelId, userName])
+  @@unique([hotelId, staffId])
+  @@index([hotelId])
+}
+
+
+model Vendor {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  name         String
+  phone		   String
+  service      String
+
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+}

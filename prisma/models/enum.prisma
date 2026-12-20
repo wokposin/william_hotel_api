@@ -1,0 +1,90 @@
+enum PaymentMethod {
+  pos
+  transfer
+  cash
+  online
+}
+
+enum Gender {
+  male
+  female
+}
+
+enum BookingType {
+  shortTime
+  fullTime
+  reservation
+  lateCheckOut
+  earlyCheckIn
+}
+
+enum IdType {
+  nin
+  passport
+  driversLicence
+  votersCard
+}
+
+enum Role {
+  superAdmin
+  admin
+  staff
+}
+
+enum Title {
+  Mr
+  Mrs
+  Miss
+  Dr
+  Prof
+}
+
+enum PermissionType {
+  view
+  action
+}
+
+
+enum ItemType {
+  foods
+  drinks
+  games
+  laundries
+}
+
+enum ShiftType {
+  off
+  day
+  night
+  leave
+}
+
+enum Day {
+  monday
+  tuesday
+  wednesday
+  thursday
+  friday
+  saturday
+  sunday
+}
+
+enum SettingCategory {
+  information
+  preference
+  subscription
+  notification
+  print
+}
+
+enum RequestStatus {
+  pending
+  approved
+  rejected
+}
+
+
+enum Terminal {
+  t1
+  t2
+}

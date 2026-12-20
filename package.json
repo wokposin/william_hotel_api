@@ -1,0 +1,53 @@
+{
+  "name": "wiventory-api",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "nodemon --exec ts-node src/server.ts",
+    "build": "tsc",
+    "tests": "jest",
+    "prisma:migrate": "npx prisma migrate dev --name",
+    "prisma:build": "node scripts/build-prisma-schema.js && prisma generate",
+    "prisma:reset": "npx prisma migrate reset"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/dotenv": "^6.1.1",
+    "@types/express": "^5.0.6",
+    "@types/ioredis": "^4.28.10",
+    "@types/jest": "^30.0.0",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/luxon": "^3.7.1",
+    "@types/node": "^24.9.2",
+    "@types/nodemailer": "^6.4.17",
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.10",
+    "prisma": "^6.14.0",
+    "tailwindcss": "^4.1.17",
+    "ts-jest": "^29.4.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.14.0",
+    "@simplewebauthn/server": "^13.3.2",
+    "axios": "^1.14.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.2.1",
+    "ioredis": "^5.7.0",
+    "jsonwebtoken": "^9.0.2",
+    "luxon": "^3.7.2",
+    "mysql2": "^3.14.3",
+    "nodemailer": "^7.0.5",
+    "puppeteer": "^24.31.0",
+    "socket.io": "^4.8.3",
+    "uuid": "^11.1.0"
+  }
+}

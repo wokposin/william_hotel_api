@@ -1,0 +1,35 @@
+model Customer {
+  id          	String      	@id @default(uuid())
+  createdAt   	DateTime    	@default(now())
+  updatedAt   	DateTime 	@updatedAt
+
+  name 		String		@db.VarChar(225)  @default("Not Provided")
+  // isGuest    Boolean
+
+  phone         String?         @db.VarChar(225)
+  address       String?         @db.VarChar(225)
+  gender        Gender?
+  email		String?         @db.VarChar(225)
+  idType	IdType?
+  idNumber	String?		@db.VarChar(225)
+  occupation    String?         @db.VarChar(225)
+  state		String?		@db.VarChar(225)
+  nationality	String?		@db.VarChar(225)
+  vechicleNo	String?		@db.VarChar(225)
+  isDelete	Boolean		@default(false)
+  
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+
+  // RELATION: Define what customer ordered.
+  orders		Order[]
+  bills			Bill[]
+  bookings		Booking[]
+  reviews		  GuestReview[]
+
+  // INDEXES
+  @@index([hotelId])            // index hotelId for faster lookups
+}

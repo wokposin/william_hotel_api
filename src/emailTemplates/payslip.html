@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Payslip</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 25px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+.header img {
+  max-height: 50px;
+  max-width: 150px;   /* limit width */
+  width: auto;       /* keep aspect ratio */
+  object-fit: contain;
+}
+
+
+    .header-title {
+      text-align: right;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .header-title p {
+      margin: 2px 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .section-title {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    .info-grid {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    table td,
+    table th {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+
+    table th {
+      background: #f7f7f7;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .highlight-row {
+      background: #f0f0f0;
+      font-weight: bold;
+    }
+
+    .netpay-box {
+      background: #e6f7e6;
+      border: 1px solid #b2e6b2;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 25px;
+    }
+
+    .netpay-box h2 {
+      color: #0a7d0a;
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .netpay-box p {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 5px 0 0 0;
+      color: #064f06;
+    }
+
+    .footer {
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <img src="https://${subdomain}.williamscourthotel.com/${subdomain}.png" alt="Company Logo" />
+
+      <div class="header-title">
+        <h1>${companyName}</h1>
+        <p>Payslip for: <strong>${payslipMonth}</strong></p>
+      </div>
+    </div>
+
+    <!-- Employee Info -->
+    <div class="info-grid">
+      <div>
+        <p><strong>Employee Name:</strong> ${employeeName}</p>
+        <p>
+          <strong>Employee ID:</strong> ${employeeId}
+        </p>
+      </div>
+      <div>
+        <p><strong>Position:</strong> ${portfolio}</p>
+      </div>
+    </div>
+
+    <!-- Earnings -->
+    <div>
+      <div class="section-title">Earnings</div>
+      <table>
+        <tbody>
+          ${earningsRows}
+
+          <tr class="highlight-row">
+            <td>Total Earnings</td>
+            <td>₦${totalEarnings}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Deductions -->
+    <div>
+      <div class="section-title">Deductions</div>
+      <table>
+        <tbody>
+          ${deductionsRows}
+
+          <tr class="highlight-row">
+            <td>Total Deductions</td>
+            <td>₦${totalDeductions}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Net Pay -->
+    <div class="netpay-box">
+      <h2>Net Pay</h2>
+      <p>₦${netPay}</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Payment Date: ${paymentDate}</p>
+      <!-- <p>Payment Method: ${paymentMethod}</p> -->
+    </div>
+
+    <!-- <div class="signature">
+      Authorized by: ___________________
+    </div> -->
+
+  </div>
+</body>
+
+</html>

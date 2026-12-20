@@ -1,0 +1,21 @@
+CREATE TABLE Maintenance (
+  id VARCHAR(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci PRIMARY KEY,
+
+  createdAt DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+  updatedAt DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+
+--   status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+  isResolved BOOLEAN DEFAULT FALSE,
+
+  title VARCHAR(225) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  description TEXT,
+
+  hotelId VARCHAR(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  userId VARCHAR(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+
+  FOREIGN KEY (hotelId) REFERENCES Hotel(id) ON DELETE CASCADE,
+  FOREIGN KEY (userId) REFERENCES User(id) ON DELETE SET NULL
+)
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;

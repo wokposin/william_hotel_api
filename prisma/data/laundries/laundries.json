@@ -1,0 +1,39 @@
+[
+    {
+        "category": "Traditional Wear",
+        "items": [
+            {"name": "Agbada (Complete)", "price": 3500},
+            {"name": "Native", "price": 2500}
+        ]
+    },
+    {
+        "category": "Corporate / Formal Wear",
+        "items": [
+            {"name": "Suite (Complete)", "price": 4000},
+            {"name": "Shirt", "price": 700},
+            {"name": "Trouser", "price": 800}
+        ]
+    },
+    {
+        "category": "Casual Wear",
+        "items": [
+            {"name": "Polo", "price": 500},
+            {"name": "Round Neck", "price": 500},
+            {"name": "Short", "price": 500},
+            {"name": "Pajamas", "price": 1000}
+        ]
+    },
+    {
+        "category": "Undergarments",
+        "items": [
+            {"name": "Singlet / Boxer", "price": 300}
+        ]
+    },
+    {
+        "category": "Footwear",
+        "items": [
+            {"name": "Sneakers", "price": 2500}
+        ]
+    }
+]
+

@@ -1,0 +1,22 @@
+model GuestNotification {
+  id         	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  type   "notification" | "headline"
+  title   "Rooo" | ""
+
+  // RELATION: foreign key stored here
+  hotelId     	String
+  hotel       	Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // RELATION Definition.
+  roomId        String?
+  room          Room?    @relation(fields: [roomId], references:[id], onDelete: SetNull)
+
+  bookingId        String
+  booking          Booking    @relation(fields: [bookingId], references:[id], onDelete: Cascade)
+  orders	   Order[]
+
+  @@index([hotelId])
+}

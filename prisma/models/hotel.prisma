@@ -1,0 +1,59 @@
+model Hotel {
+  id          		String   @id @default(uuid())
+  createdAt   		DateTime @default(now())
+  updatedAt   		DateTime @updatedAt
+
+  logo        		Bytes?
+  imagePath   		String?  @db.VarChar(225)
+  name        		String   @db.VarChar(225)
+  address    		String   @db.VarChar(225)
+  phone     		String   @db.VarChar(225)
+  altPhone  		String?  @db.VarChar(225)
+  email       		String   @unique @db.VarChar(225)
+  website     		String?  @db.VarChar(225)
+  subdomain   		String   @unique @db.VarChar(225)
+  isActive    		Boolean
+  isFreeTrial 		Boolean   @default(false)
+  startDate   		DateTime @default(now())
+  amount      		Float    @default(20000)
+  endDate     		DateTime
+
+  // RELATION
+  users       		User[]
+  vendors         Vendor[]
+  
+  hotelSettings HotelSetting[]
+  
+  drinksCategory 	DrinkCategory[]
+  foodsCategory 	FoodCategory[]
+  gamesCategory 	GameCategory[]
+  laundriesCategory 	LaundryCategory[]
+  expenditures  Expenditure[]
+  expenditureCategories   ExpenditureCategory[]
+
+  drinks		Drink[]
+  foods			Food[]
+  games			Game[]
+  laundries		Laundry[]
+  reviews		  GuestReview[]
+
+  foodStocks    	FoodStock[]
+  drinkStocks    	DrinkStock[]
+
+  bills                 Bill[]
+  customers             Customer[]
+  orderItems		OrderItem[]
+  orders		Order[]
+  bookings		Booking[]
+  bookedRooms		BookedRoom[]
+  rooms			Room[]
+  sales			Sale[]
+
+  passkeys  Passkey[]
+
+  loans       Loan[]
+  leaves      Leave[]
+
+  payRolls    Payroll[]
+  maintenances Maintenance[]
+}

@@ -1,0 +1,18 @@
+model Roster {
+  id            String          @id @default(uuid())
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+
+
+
+
+
+  shift		ShiftType
+  day		Day
+  branch	String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  @@unique([userId, day])
+}

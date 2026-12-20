@@ -1,0 +1,26 @@
+model Room {
+  id          		String   	@id @default(uuid())
+  createdAt   		DateTime 	@default(now())
+  updatedAt   		DateTime 	@updatedAt
+
+  name        		String
+  cashPrice   		Float
+  creditPrice 		Float	@default(0)
+  number		String
+  passKey   String?
+  isOccupied		Boolean  @default(false)
+  headline      String?
+  description 		String?
+  terminal		Terminal
+
+  // RELATION: foreign key stored here
+  hotelId     		String
+  hotel       		Hotel    	@relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // RELATION: Define relationship with child class.
+  bookedRooms		BookedRoom[]
+  reviews		  GuestReview[]
+
+  @@unique([hotelId, number]) // unique per hotel
+  @@index([hotelId])
+}

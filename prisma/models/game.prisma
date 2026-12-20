@@ -1,0 +1,21 @@
+model Game {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  name        	String
+  cashPrice   	Float
+  creditPrice 	Float	@default(0)
+  description 	String?
+  isAvailable   Boolean @default(true)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  gameCategoryId	String
+  gameCategory	GameCategory	@relation(fields: [gameCategoryId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, name]) // unique per hotel
+  @@index([hotelId])
+}

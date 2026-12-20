@@ -1,0 +1,11 @@
+model Permission {
+  id     String @id @default(uuid())
+  name   String  // e.g., 'view_room', 'edit_staff'
+  value  Boolean	@default(true)
+  type   PermissionType
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  @@unique([userId, name])
+}
+

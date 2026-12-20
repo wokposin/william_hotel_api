@@ -1,0 +1,23 @@
+model Leave {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  start	        DateTime
+  end		DateTime
+  reason 	String?
+  year    String  @default("2026")
+  remark	String?
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // Applicant (who requested the leave)
+  userId String
+  user   User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  leaveApprovals  LeaveApproval[]
+
+  @@index([hotelId])
+}

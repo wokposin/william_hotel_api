@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .header {
+      background-color: #0d47a1; /* Mature deep blue */
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+    .content {
+      padding: 30px 20px;
+      text-align: center;
+      color: #333;
+    }
+    .content h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .content p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .button {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #0d47a1; /* Match header blue */
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+      margin-bottom: 20px;
+    }
+    .button:hover {
+      background-color: #1565c0;
+    }
+    .closing {
+      font-size: 14px;
+      color: #555;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+    .footer {
+      background-color: #e8eaf6;
+      color: #555;
+      font-size: 12px;
+      text-align: center;
+      padding: 20px;
+    }
+    .emoji {
+      font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1 class="emoji">🎉</h1>
+      <h1>Happy Birthday, ${userName}!</h1>
+    </div>
+    <div class="content">
+      <h2>Celebrate Your Special Day!</h2>
+      <p>Dear ${userName},</p>
+      <p>All of us at <strong>${hotelName}</strong> wish you a wonderful birthday filled with joy, laughter, and memorable moments.</p>
+      
+      <a href="${surpriseLink}" class="button">Click Me</a>
+      
+      <div class="closing">
+        <p>May this year bring you continued success, happiness, and plenty of moments to cherish. Enjoy your special day to the fullest!</p>
+        <!-- <p>— From the William's Court Hotel Team</p> -->
+      </div>
+    </div>
+    <!-- <div class="footer">
+      &copy; 2026 William's Court Hotel | 123 Luxury Street, Your City, Country
+    </div> -->
+  </div>
+</body>
+</html>

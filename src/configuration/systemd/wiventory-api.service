@@ -1,0 +1,21 @@
+[Unit]
+Description=Wiventory Node.js Backend
+After=network.target
+
+[Service]
+User=wikki
+Group=www-data
+WorkingDirectory=/home/wikki/wiventory-api
+Environment=NODE_ENV=production
+Environment=PORT=3000
+EnvironmentFile=/home/wikki/wiventory-api/.env
+ExecStart=/usr/bin/node /home/wikki/wiventory-api/dist/src/server.js
+Restart=always
+RestartSec=5
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=wiventory-api
+
+[Install]
+WantedBy=multi-user.target
+

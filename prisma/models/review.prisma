@@ -1,0 +1,21 @@
+model GuestReview {
+  id          	String   @id @default(uuid())
+  createdAt   	DateTime @default(now())
+  updatedAt   	DateTime @updatedAt
+
+  review            String
+  rating            Int
+  isResolved        Boolean @default(false)
+
+  // RELATION: foreign key stored here
+  hotelId     String
+  hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  // RELATION: Customer that pace the order
+  customerId		String
+  customer		Customer?	@relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  roomId        String?
+  room          Room?    @relation(fields: [roomId], references:[id], onDelete: SetNull)
+  @@index([hotelId])
+}

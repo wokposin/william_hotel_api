@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${applicationType} Request</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .header {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1f2937;
+      margin-bottom: 10px;
+    }
+    .subheader {
+      font-size: 16px;
+      color: #4b5563;
+      margin-bottom: 20px;
+    }
+    .details {
+      background-color: #f9fafb;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .details p {
+      margin: 5px 0;
+    }
+    .button {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .footer {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">${applicationType} Request Submitted</div>
+    <div class="subheader">
+      A new <span style="text-transform: lowercase;">${applicationType}</span> request has been submitted by ${staffName}.
+    </div>
+
+    <div class="details">
+      <p><strong>Staff Name:</strong> ${staffName}</p>
+      <p><strong>Position:</strong> ${department}</p>
+      <p><strong>Email:</strong> ${staffEmail}</p>
+      <p><strong>Phone:</strong> ${staffPhone}</p>
+      <p><strong>${requestTypeDetail}:</strong> ${amountOrLeaveDates}</p>
+      <!--<p><strong>Amount / Leave Dates:</strong> ${amountOrLeaveDates}</p>-->
+      <!--<p><strong>Repayment Period:</strong> ${repaymentPeriod}</p>-->
+      ${repayment}
+      <p><strong>Reason:</strong> ${reason}</p>
+    </div>
+
+    <p>Please review this request and take the necessary action.</p>
+    <a href="${approvalLink}" class="button">Review Request</a>
+
+    <div class="footer">
+      This is an automated message from the HR management system. Please do not reply directly.
+    </div>
+  </div>
+</body>
+</html>

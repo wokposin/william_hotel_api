@@ -1,0 +1,26 @@
+model Passkey {
+  id           String @id @default(uuid())
+
+  credentialId String @unique @db.VarChar(512)
+  publicKey    Bytes
+
+  counter      Int @default(0)
+  transports   Json?
+
+  deviceName   String?
+  deviceType   String?
+  backedUp     Boolean?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  lastUsedAt   DateTime?
+
+  userId       String
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  hotelId      String
+  hotel        Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([hotelId])
+}
