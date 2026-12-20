@@ -11,6 +11,7 @@ model Order {
   orderNo               Int?	 @db.Int
   refNo                 String
   description 		String?
+  amountPaid       Float?
 
   terminal      Terminal
 

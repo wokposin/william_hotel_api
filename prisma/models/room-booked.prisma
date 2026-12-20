@@ -1,5 +1,5 @@
 model BookedRoom {
-  id         	String   @id @default(uuid())
+  id         	  String   @id @default(uuid())
   createdAt   	DateTime @default(now())
   updatedAt   	DateTime @updatedAt
 
@@ -9,7 +9,7 @@ model BookedRoom {
   
   bookingType   BookingType
   discount      Float?   @default(0)
-  checkInDate	DateTime @default(now())
+  checkInDate	  DateTime @default(now())
   checkOutDate	DateTime	
   isUse         Boolean  @default(true)
   isPaid        Boolean  @default(false)
@@ -21,7 +21,6 @@ model BookedRoom {
   // RELATION: foreign key stored here
   hotelId     	String
   hotel       	Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
-
 
   // RELATION: Staff that made order or clear bill
   checkedInById         String?

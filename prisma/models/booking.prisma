@@ -8,12 +8,12 @@ model Booking {
   description 		String?
   refNo			String
  
-    terminal      Terminal
+  terminal      Terminal
+    amountPaid       Float?
 
   // RELATION: foreign key stored here
   hotelId     String
   hotel       Hotel?    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
-
 
   // RELATION: Bill and Order
   billId	String

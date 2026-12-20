@@ -1,4 +1,4 @@
-import { BookedRoom, Room } from "@prisma/client";
+import { BookedRoom, Booking, Room } from "@prisma/client";
 import HttpError from '../errors/http-error';
 import storage from '../db/storage';
 import { isValidEmail, sanitizeInput } from '../utils/validation';
@@ -61,7 +61,7 @@ const checkUserActionAccess = (
 };
 
 
-export const updateBookingService = async (
+export const updateBookedRoomService = async (
   data: BookedRoom, userId: string,
   room: { newId: string, oldId: string },
   hotelId: string, bookingId: string,
@@ -140,12 +140,43 @@ export const updateBookingService = async (
         paymentMethod: sanitizeData.paymentMethod,
         bookingType: sanitizeData.bookingType,
         amount: sanitizeData.amount,
-        roomId: room.newId
+        roomId: room.newId,
       },
     );
   } catch (err: any) {
     throw err;
   }
+}
+
+
+export const updateBookingService = async (
+  bookingId: string, userId: string, bookingData: Booking
+) => {
+  // click if the room exists
+  const booking = await storage.prisma.booking.findUnique({
+    where: { id: bookingId, },
+  });
+
+  if (!booking) {
+    throw new HttpError(404, "Booking not found");
+  }
+
+  return await storage.prisma.booking.update({
+    where: {
+      id: booking.id,
+    },
+    data: {
+      ...bookingData,
+      bookedRooms: {
+        updateMany: {
+          where: {},
+          data: {
+            checkedInById: userId,
+          },
+        },
+      },
+    },
+  });
 }
 
 export const deleteBookedRoomService = async (
@@ -315,7 +346,7 @@ export const checkinBookedRoomService = async (
         );
       }
 
-       console.log(bookedRooms)
+      console.log(bookedRooms)
       const today = new Date();
       const checkInDate = new Date(br.checkInDate);
       const checkOutDate = new Date(br.checkOutDate);
@@ -333,12 +364,12 @@ export const checkinBookedRoomService = async (
           `Reservation for room ${br?.room?.number ?? "number"} ended on ${checkOutDate.toDateString()}. Check-in is no longer allowed.`
         );
       }
-console.log({ line: 334 })
+      console.log({ line: 334 })
       if (br?.room?.isOccupied) {
         throw new HttpError(409, `Room ${br?.room?.number ?? "number"} is already occupied.`);
       }
 
-      console.log({ line: 339 })
+      // console.log({ line: 339 })
       // Check for potential overlapping stay (using your utility)
       await checkRoomConflict(
         hotelId,

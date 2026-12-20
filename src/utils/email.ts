@@ -2,7 +2,6 @@ import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 import fs from "fs";
 import path from "path";
-import puppeteer from "puppeteer";
 
 
 dotenv.config()
@@ -12,52 +11,52 @@ dotenv.config()
  * @param {string} htmlContent - The HTML content to convert to PDF
  * @returns {Promise<Buffer>} - The generated PDF as a Buffer
  */
-export async function generatePayslipPDF(htmlContent: string): Promise<Buffer> {
-  let browser: any = null;
+// export async function generatePayslipPDF(htmlContent: string): Promise<Buffer> {
+//   let browser: any = null;
 
-  try {
-    console.log("[PDF] Launching headless browser...");
-    browser = await puppeteer.launch({
-      headless: true,
-      args: ["--no-sandbox", "--disable-setuid-sandbox"],
-    });
+//   try {
+//     console.log("[PDF] Launching headless browser...");
+//     browser = await puppeteer.launch({
+//       headless: true,
+//       args: ["--no-sandbox", "--disable-setuid-sandbox"],
+//     });
 
-    const page = await browser.newPage();
+//     const page = await browser.newPage();
 
-    console.log("[PDF] Setting HTML content...");
-    await page.setContent(htmlContent, {
-      waitUntil: "networkidle0", // ensures all fonts/images/styles are loaded
-      timeout: 0,
-    });
+//     console.log("[PDF] Setting HTML content...");
+//     await page.setContent(htmlContent, {
+//       waitUntil: "networkidle0", // ensures all fonts/images/styles are loaded
+//       timeout: 0,
+//     });
 
-    console.log("[PDF] Emulating screen for proper rendering...");
-    await page.emulateMediaType("screen"); // ensures correct colors & fonts
+//     console.log("[PDF] Emulating screen for proper rendering...");
+//     await page.emulateMediaType("screen"); // ensures correct colors & fonts
 
-    console.log("[PDF] Generating PDF...");
-    const pdfBuffer = await page.pdf({
-      format: "A4",
-      printBackground: true,
-      margin: {
-        top: "20mm",
-        bottom: "20mm",
-        left: "15mm",
-        right: "15mm",
-      },
-      scale: 1.2, // sharper text/images
-    });
+//     console.log("[PDF] Generating PDF...");
+//     const pdfBuffer = await page.pdf({
+//       format: "A4",
+//       printBackground: true,
+//       margin: {
+//         top: "20mm",
+//         bottom: "20mm",
+//         left: "15mm",
+//         right: "15mm",
+//       },
+//       scale: 1.2, // sharper text/images
+//     });
 
-    console.log("[PDF] PDF generation completed.");
-    return pdfBuffer;
-  } catch (error) {
-    console.error("[PDF] Error generating PDF:", error);
-    throw error;
-  } finally {
-    if (browser) {
-      console.log("[PDF] Closing browser...");
-      await browser.close();
-    }
-  }
-}
+//     console.log("[PDF] PDF generation completed.");
+//     return pdfBuffer;
+//   } catch (error) {
+//     console.error("[PDF] Error generating PDF:", error);
+//     throw error;
+//   } finally {
+//     if (browser) {
+//       console.log("[PDF] Closing browser...");
+//       await browser.close();
+//     }
+//   }
+// }
 
 /**
  * Read an HTML email template from file and replace placeholders.

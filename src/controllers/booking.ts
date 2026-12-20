@@ -1,7 +1,9 @@
 import { Response, } from 'express';
 import {
-  updateBookingService, deleteBookingService, extendBookingService,
+  deleteBookingService, extendBookingService,
   deleteBookedRoomService, checkinBookedRoomService,
+  updateBookedRoomService,
+  updateBookingService,
 } from '../services/booking';
 import { badRequest, checkHotelId } from '../utils/validation';
 import { AuthRequest } from '../middlewares/auth';
@@ -9,7 +11,7 @@ import { sanitizeInput } from '../utils/validation';
 import { handleError } from '../errors/handle-error';
 
 
-export const updateBooking = async (req: AuthRequest, res: Response) => {
+export const updateBookedRoom = async (req: AuthRequest, res: Response) => {
   const data = req.body;
 
   const requiredField: string[] = ["booking", "room"];
@@ -29,9 +31,36 @@ export const updateBooking = async (req: AuthRequest, res: Response) => {
   const { booking, room } = data;
 
   try {
-    await updateBookingService(
+    await updateBookedRoomService(
       booking, userId, room, hotelId, id as string
     );
+    const message: string = 'Booking updated successfully.';
+    return res.status(200).json({ message });
+  } catch (err: any) {
+    handleError(err, res);
+  }
+};
+
+export const updateBooking = async (req: AuthRequest, res: Response) => {
+  const data = req.body;
+
+
+  const userId = req?.payload?.userId as string;
+
+  if (!userId) {
+    const error = "Session Time out";
+    return res.status(401).json({ error });
+  }
+
+  const { id } = req.params;
+  if (!id) {
+    return res.status(400).json({
+      message: "Booking ID not provided in parameters.",
+    });
+  }
+
+  try {
+    await updateBookingService(id as string, userId, data);
     const message: string = 'Booking updated successfully.';
     return res.status(200).json({ message });
   } catch (err: any) {
